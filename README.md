@@ -1,15 +1,37 @@
-# Üniversite Staj ve Kariyer Başvuru Yönetim Portalı
+# Akıllı Sistem Log ve Anomali Analiz Motoru
 
-Üniversite öğrencilerinin staj ilanlarına tek merkezden başvurabilmesi, şirketlerin aday havuzunu filtreleyip değerlendirebilmesi ve kariyer merkezi onay süreçlerinin dijital ortamda yürütülmesi amacıyla Java ve ilişkisel veritabanı mimarisiyle geliştirilmiş web portalıdır.
+> Sunucu, ağ ve uygulama katmanlarından üretilen ham log kayıtlarını otomatik olarak ayrıştıran (parse), zaman serisi ve istatistiksel eşik değerleri üzerinden olağandışı trafik artışlarını, yetkisiz erişim (brute-force) denemelerini ve kritik sistem hatalarını tespit eden Python tabanlı güvenlik ve izleme aracı.
 
-## Özellikler
-- **Öğrenci Modülü:** Özgeçmiş oluşturma, staj ilanlarını filtreleme ve tek tıkla başvuru yapma.
-- **Şirket / İK Modülü:** Staj ilanı yayınlama, başvuruları inceleme, mülakat daveti gönderme ve kabul/ret durumlarını güncelleme.
-- **Kariyer Merkezi Onayı:** Staj uygunluk kontrolü ve zorunlu staj evrak onay takibi.
-- **Güvenli Veri Erişimi:** JDBC ve PreparedStatement ile SQL enjeksiyonuna karşı korumalı veritabanı işlemleri.
+---
+
+## Temel Yetenekler
+
+| Özellik | Açıklama |
+| :--- | :--- |
+| **Otomatik Log Ayrıştırma (Parsing)** | Regex tabanlı yapı ile ham log satırlarından IP adresi, zaman damgası, HTTP durum kodu ve endpoint bilgilerini yapılandırılmış veriye dönüştürür. |
+| **Anomali ve Tehdit Tespiti** | Kısa zaman aralığında tekrarlanan başarısız giriş denemelerini (`401` / `403`) ve **Z-Score** istatistiksel yöntemiyle ani istek sıçramalarını yakalar. |
+| **Otomatik Raporlama** | Tespit edilen kritik olayları, hata dağılımını ve şüpheli IP adreslerini yapılandırılmış **JSON** ve özet rapor formatında dışa aktarır. |
+
+---
 
 ## Kullanılan Teknolojiler
-- **Dil & Backend:** Java (JDK 17+), Java Servlets & JSP
-- **Veritabanı:** PostgreSQL / MySQL (JDBC)
-- **Arayüz:** HTML5, CSS3, Bootstrap
-- **Mimari:** MVC (Model - View - Controller)
+- **Dil:** Python 3.10+
+- **Kütüphaneler:** Pandas, NumPy, Regular Expressions (`re`), JSON
+- **Mimari:** Modüler Veri İşleme Hattı (`Parser -> Analyzer -> Reporter`)
+
+---
+
+## Mimari ve Dosya Düzeni
+```text
+akilli-log-anomali-analiz-motoru/
+├── parser/
+│   └── log_parser.py       # Regex ile ham log satırlarını ayrıştıran modül
+├── analyzer/
+│   └── anomaly_detector.py # Z-Score trafik analizi ve 401/403 brute-force tespiti
+├── reporter/
+│   └── report_generator.py # Bulguları JSON ve özet rapor olarak dışa aktaran modül
+├── logs/
+│   └── sample.log          # Test için örnek sunucu/uygulama log dosyası
+├── main.py                 # Veri işleme hattını uçtan uca başlatan ana dosya
+├── requirements.txt        # Gerekli Python kütüphaneleri
+└── README.md               # Proje dokümantasyonu
