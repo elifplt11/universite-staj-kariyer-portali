@@ -1,37 +1,26 @@
-# Akıllı Sistem Log ve Anomali Analiz Motoru
+# Üniversite Kariyer ve Staj Portalı
 
-> Sunucu, ağ ve uygulama katmanlarından üretilen ham log kayıtlarını otomatik olarak ayrıştıran (parse), zaman serisi ve istatistiksel eşik değerleri üzerinden olağandışı trafik artışlarını, yetkisiz erişim (brute-force) denemelerini ve kritik sistem hatalarını tespit eden Python tabanlı güvenlik ve izleme aracı.
+Üniversite öğrencilerinin staj ve iş ilanlarını takip edebildiği, ilanlara başvurabildiği ve şirketlerin/yönetimin aday başvurularını görüntüleyip yönetebildiği web tabanlı kariyer portalı uygulamasıdır.
 
----
-
-## Temel Yetenekler
-
-| Özellik | Açıklama |
-| :--- | :--- |
-| **Otomatik Log Ayrıştırma (Parsing)** | Regex tabanlı yapı ile ham log satırlarından IP adresi, zaman damgası, HTTP durum kodu ve endpoint bilgilerini yapılandırılmış veriye dönüştürür. |
-| **Anomali ve Tehdit Tespiti** | Kısa zaman aralığında tekrarlanan başarısız giriş denemelerini (`401` / `403`) ve **Z-Score** istatistiksel yöntemiyle ani istek sıçramalarını yakalar. |
-| **Otomatik Raporlama** | Tespit edilen kritik olayları, hata dağılımını ve şüpheli IP adreslerini yapılandırılmış **JSON** ve özet rapor formatında dışa aktarır. |
-
----
+## Özellikler
+- **İlan Listeleme ve Filtreleme:** Aktif staj ve iş ilanlarını departman, konum, çalışma türü (uzaktan / hibrit / ofisten) ve son başvuru tarihine göre filtreleme.
+- **Öğrenci Başvuru Modülü:** Öğrencilerin profil bilgilerini girerek seçili ilanlara hızlıca başvuru yapması ve başvuru durumlarını (`Alındı`, `İnceleniyor`, `Mülakat`, `Sonuçlandı`) takip etmesi.
+- **Yönetim / Firma Paneli:** Yeni ilan oluşturma, mevcut ilanları düzenleme veya pasife alma ve gelen başvuruları listeleme.
+- **Veritabanı Destekli Yapı:** İlanlar, öğrenciler ve başvurular arasındaki ilişkisel veri yönetimi.
 
 ## Kullanılan Teknolojiler
-- **Dil:** Python 3.10+
-- **Kütüphaneler:** Pandas, NumPy, Regular Expressions (`re`), JSON
-- **Mimari:** Modüler Veri İşleme Hattı (`Parser -> Analyzer -> Reporter`)
+- **Backend / Sunucu:** Java (JSP / JDBC) *(veya kullandığın sürüme göre PHP / C#)*
+- **Veritabanı:** PostgreSQL (pgAdmin 4) / MSSQL / MySQL
+- **Arayüz:** HTML5, CSS3, JavaScript (ES6)
 
----
-
-## Mimari ve Dosya Düzeni
+## Klasör Yapısı
 ```text
-akilli-log-anomali-analiz-motoru/
-├── parser/
-│   └── log_parser.py       # Regex ile ham log satırlarını ayrıştıran modül
-├── analyzer/
-│   └── anomaly_detector.py # Z-Score trafik analizi ve 401/403 brute-force tespiti
-├── reporter/
-│   └── report_generator.py # Bulguları JSON ve özet rapor olarak dışa aktaran modül
-├── logs/
-│   └── sample.log          # Test için örnek sunucu/uygulama log dosyası
-├── main.py                 # Veri işleme hattını uçtan uca başlatan ana dosya
-├── requirements.txt        # Gerekli Python kütüphaneleri
-└── README.md               # Proje dokümantasyonu
+uni-kariyer-portali/
+├── sql/
+│   └── schema.sql        # Veritabanı tabloları (ilanlar, öğrenciler, başvurular)
+├── css/
+│   └── style.css         # Sayfa düzeni ve arayüz stilleri
+├── js/
+│   └── app.js            # Filtreleme, form doğrulama ve etkileşimler
+├── index.jsp / .html     # Ana sayfa ve aktif ilan listesi
+└── README.md             # Proje dokümantasyonu
